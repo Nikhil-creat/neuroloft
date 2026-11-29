@@ -57,7 +57,17 @@ footer{padding:var(--p);display:flex;justify-content:space-between;flex-wrap:wra
 @media(max-width:760px){#mn{display:block}#nv{display:none;width:100%;flex-direction:column;gap:.8rem;padding:.6rem 0}#nv.open{display:flex}.row button{flex:1 1 auto}.card{min-height:9rem}header{padding:.7rem var(--p)}}
 @media(max-width:480px){body{font-size:16px}.big{font-size:clamp(3rem,16vw,5rem)}}
 @media(hover:none){button,nav a{min-height:44px;display:inline-flex;align-items:center}}
-</style><meta name="theme-color" content="#0d0d0d"><link rel="manifest" href="manifest.webmanifest"><script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script></head><body>
+.sk{position:absolute;left:-999px}.sk:focus{left:1rem;top:1rem;z-index:99;background:var(--neon);color:var(--ink);padding:.5rem}
+#lu{position:fixed;right:max(1rem,env(safe-area-inset-right));bottom:max(1rem,env(safe-area-inset-bottom));z-index:45}
+#lb{width:3.6rem;height:3.6rem;border-radius:50%!important;font-size:1.4rem;padding:0;box-shadow:0 8px 30px #00ff1f55}
+#lp{display:none;position:absolute;right:0;bottom:4.5rem;width:min(92vw,380px);height:min(70vh,520px);background:#0d0d0d;border:1px solid #f1f1ee66;flex-direction:column}
+#lp.open{display:flex}#lm{flex:1;overflow:auto;padding:.8rem;display:flex;flex-direction:column;gap:.5rem}
+.mg{max-width:85%;padding:.55rem .8rem;font-size:.95rem;line-height:1.4;white-space:pre-wrap}
+.mg.u{align-self:flex-end;background:var(--chalk);color:var(--ink)}.mg.a{align-self:flex-start;background:#1d1d1b;border:1px solid #f1f1ee33}
+.chips{display:flex;gap:.4rem;flex-wrap:wrap;padding:0 .8rem .5rem}.chips button{font-size:.72rem;padding:.35rem .6rem}
+#lf{display:flex;border-top:1px solid #f1f1ee44}#li{flex:1;min-width:0;background:transparent;color:var(--chalk);border:0;padding:.8rem;font:inherit}
+@media(max-width:480px){#lp{position:fixed;left:0;right:0;bottom:0;width:100%;height:78vh}}
+</style><meta name="theme-color" content="#0d0d0d"><link rel="manifest" href="manifest.webmanifest"><meta name="description" content="NEUROLOFT: an AI ambient workspace with a live neural network, in-browser CNN, agent swarm, local RAG and Luna, a personal assistant. Built by Nikhil Chary Sriramoju."><meta property="og:title" content="NEUROLOFT"><meta property="og:description" content="Neural ambient workspace with 3D discs, CNN, agents, RAG and an AI assistant."><meta property="og:type" content="website"><script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script></head><body><a class="sk m" href="#studio">Skip to content</a>
 <div id="bar"></div><canvas id="gl" aria-hidden="true"></canvas>
 <header><a class="m b" href="#top">Neuroloft / Neural Workspace</a>
 <button class="g m" id="mn" aria-expanded="false" aria-label="Menu">Menu</button><nav class="m" id="nv"><a href="#studio">Studio</a><a href="#neural">Neural</a><a href="#agents">Agents</a><a href="#rag">RAG</a><a href="#box">Box</a><a href="#stack">Stack</a><a href="#creator">Creator</a></nav></header>
@@ -97,7 +107,7 @@ footer{padding:var(--p);display:flex;justify-content:space-between;flex-wrap:wra
 <section id="agents" class="green">
 <div class="strip m"><span class="b">03 Agent swarm</span><span>Director · Acoustic · Lighting · Coach</span></div>
 <h2>Four agents.<br>One mood.</h2>
-<div id="log" style="background:var(--ink)"></div><div class="row"><input id="cq" style="flex:1;min-width:0;background:#0d0d0d;color:#f1f1ee;border:1px solid #0d0d0d;padding:.7rem" placeholder="Tell the Director: stormy night, deep focus"><button id="cs" style="background:var(--ink);color:var(--neon)">Send</button><button id="rm" style="background:transparent;color:var(--ink);border:1px solid var(--ink)">Refresh models</button></div>
+<div id="log" aria-live="polite" style="background:var(--ink)"></div><div class="row"><input id="cq" style="flex:1;min-width:0;background:#0d0d0d;color:#f1f1ee;border:1px solid #0d0d0d;padding:.7rem" placeholder="Tell the Director: stormy night, deep focus"><button id="cs" style="background:var(--ink);color:var(--neon)">Send</button><button id="rm" style="background:transparent;color:var(--ink);border:1px solid var(--ink)">Refresh models</button></div>
 <p class="m" style="margin-top:1rem">Offline deterministic engine. Add Groq or Gemini keys in the FastAPI router (see Stack) for LLM-driven decisions, with strict clamped JSON validation.</p></section>
 
 <section id="rag">
@@ -131,6 +141,7 @@ Creative writing: draft chapter two, focus on the rainy station scene and slow p
 <div class="card"><span class="m b">Build record</span><div class="big">154</div><p>public GitHub repositories across agentic AI, RAG, CNN, security and data.</p></div></div>
 <div class="row" style="margin-top:1.5rem"><a class="m" href="https://github.com/Nikhil-creat" target="_blank" rel="noopener"><button>GitHub ↗</button></a><a href="https://in.linkedin.com/in/nikhil-chary-sriramoju-95041b38a" target="_blank" rel="noopener"><button class="g" style="color:#f1f1ee">LinkedIn ↗</button></a><a href="mailto:sriramojunikhil66@gmail.com"><button class="g" style="color:#f1f1ee">Email</button></a></div></section>
 
+<div id="lu"><div id="lp" role="dialog" aria-label="Luna assistant"><div class="strip m" style="margin:0;padding:.7rem .8rem;border-bottom:1px solid #f1f1ee33"><span class="b">Luna / personal assistant</span><span><button class="g" id="lsp" style="padding:.1rem .4rem" aria-label="Speak replies">🔇</button> <button class="g" id="lmic" style="padding:.1rem .4rem" aria-label="Voice input">🎤</button></span></div><div id="lm" aria-live="polite"></div><div class="chips" id="lc"></div><div id="lf"><input id="li" placeholder="Talk to Luna…" maxlength="500" aria-label="Message Luna"><button id="ls">Send</button></div></div><button id="lb" aria-label="Open Luna chat">💬</button></div>
 <footer class="m"><span class="b">Neuroloft / Built by Nikhil Chary Sriramoju</span><a href="#top">■ Back to top</a></footer>
 
 <script>
@@ -300,7 +311,7 @@ requestAnimationFrame(fr);
 })();
 </script>
 <script>
-$("rm").onclick=async()=>{try{const r=await fetch("/api/models");if(!r.ok)throw 0;const j=await r.json();log("Router","Groq: "+(j.groq||"no key")+" · Gemini: "+(j.gemini||"no key"))}catch(e){log("Router","No backend reachable, offline engine active")}};
+$("rm").onclick=async()=>{try{const r=await fetch("/api/models");if(!r.ok)throw 0;const j=await r.json();log("Router","Groq: "+(j.groq||"no key")+" · Gemini: "+(j.gemini||"no key")+" · Claude: "+(j.anthropic||"no key"))}catch(e){log("Router","No backend reachable, offline engine active")}};
 try{navigator.serviceWorker&&navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}
 const PRF=["Deep Flow","Cozy Café Buzz","Stormy Introspection","Muddy Mix"];
 function tpl(c,n){return Array.from({length:32},(_,i)=>{const u=i/31,v=c==0?Math.exp(-((u-.15)**2)/.02)*.5+.15:c==1?Math.exp(-((u-.4)**2)/.03)*.8+.1:c==2?.25+u*.6:Math.exp(-(u*u)/.01)*.95+.2;return clamp(v+(Math.random()-.5)*n,0,1)})}
@@ -357,6 +368,47 @@ root.position.y=(1-win(p,0,.12))*-3;hinge.rotation.y=-win(p,.5,.68)*2.9;
 D.forEach((d,i)=>{const e=win(p,.66+i*.06,.9+i*.02);d.position.set(-e*3.4,(i%2?1:-1)*e*1.4,-.04+i*.03+e*2.2);d.rotation.set(e*1.1,e*3,e*.6*(i%2?1:-1))});
 R.render(sc,cam)}
 requestAnimationFrame(draw);
+})();
+</script>
+<script>
+(function(){
+const mem=(()=>{try{return JSON.parse(localStorage.getItem("luna"))||{}}catch(e){return{}}})();mem.h=mem.h||[];
+const save=()=>{try{localStorage.setItem("luna",JSON.stringify(mem))}catch(e){}};
+const LM=$("lm"),LI=$("li"),pick=a=>a[Math.random()*a.length|0];let speak=false,busy=false,opened=false;
+function add(role,text){const d=document.createElement("div");d.className="mg "+(role=="user"?"u":"a");d.textContent=text;LM.appendChild(d);LM.scrollTop=1e9;return d}
+function say(t){if(speak&&window.speechSynthesis){const u=new SpeechSynthesisUtterance(t);u.rate=.96;speechSynthesis.cancel();speechSynthesis.speak(u)}}
+function act(a){if(!a)return;const r=a.room;if(r){["rain","cafe","lamp","win"].forEach(k=>{if(r[k]!=null)S[k]=clamp(+r[k],0,1)});if(r.bin!=null)S.bin=clamp(+r.bin,1,100);S.auto=false;ab();sync()}
+if(a.go&&["studio","neural","agents","rag","box","creator"].includes(a.go))setTimeout(()=>{location.hash=a.go},600);
+if((a.pomodoro=="start"&&!S.run)||(a.pomodoro=="pause"&&S.run))$("pgo").click()}
+function local(t){const l=t.toLowerCase(),n=mem.name?", "+mem.name:"";let m;
+if(m=l.match(/(?:my name is|call me)\s+([a-z]+)/)){mem.name=m[1][0].toUpperCase()+m[1].slice(1);save();return{reply:"Nice to meet you, "+mem.name+". I’m Luna, and I’ll remember that. What are we working on today?"}}
+if(/\b(hi|hello|hey|namaste|yo)\b/.test(l))return{reply:pick(["Hey"+n+"! Good to see you. How’s your head today?","Hi"+n+". I was just watching the rain. What’s on your plate?"])};
+if(/\b(tired|stress\w*|anxious|sad|overwhelm\w*|burn\w*|exhaust\w*)\b/.test(l))return{reply:"That sounds heavy"+n+". Let’s slow things down. I dimmed the room, added soft rain and a calm 6 Hz hum. Want a 5 minute break, or should we shrink the task to one tiny step?",room:{rain:.65,cafe:.1,lamp:.8,win:.25,bin:6}};
+if(/\b(focus|study|exam|code|debug|work|deadline)\b/.test(l))return{reply:"Okay"+n+", deep focus mode. Soft rain, a cool lamp and a 40 Hz focus tone. Shall I start a 25 minute block? Just say start timer.",room:{rain:.4,cafe:.05,lamp:.35,win:.15,bin:40}};
+if(/\b(sleep|calm|relax|chill|unwind)\b/.test(l))return{reply:"Easy"+n+". Warm lamp, steady rain, nothing else. Breathe out slowly.",room:{rain:.7,cafe:0,lamp:.9,win:.1,bin:5}};
+if(/(start|begin).*(timer|pomodoro|block)/.test(l))return{reply:"Timer running. I’ll keep things quiet. You’ve got this"+n+".",pomodoro:"start"};
+if(/(pause|stop).*(timer|pomodoro)/.test(l))return{reply:"Paused. Stretch for a second.",pomodoro:"pause"};
+if(m=l.match(/(?:go to|open|show|take me to)\s+(?:the\s+)?(studio|neural|agents|rag|box|creator)/))return{reply:"On it.",go:m[1]};
+if(/who (made|built|created)|nikhil|creator|developer/.test(l))return{reply:"NEUROLOFT was built by Nikhil Chary Sriramoju, a final year B.Tech CSE student from Telangana. He has interned as a Machine Learning Engineer at Yuva Intern (NSDC) and a Data Analytics Intern at Thiranex, holds NASSCOM, IBM SkillsBuild and Reliance Foundation certifications, and has 154 public repos on GitHub. Want me to take you to his section?",go:"creator"};
+if(/skill|project|resume|hire|intern/.test(l))return{reply:"He builds agentic AI, RAG and CNN projects end to end, from FastAPI backends to 3D frontends. The best proof is his GitHub, Nikhil-creat. I can open his section for you.",go:"creator"};
+if(/joke|funny/.test(l))return{reply:pick(["Why did the neural net go to therapy? Too many unresolved layers.","My code and my coffee have one thing in common: both turn bitter when left too long.","I would tell you a UDP joke, but you might not get it."])};
+if(/\b(time|date)\b/.test(l))return{reply:"It’s "+new Date().toLocaleString([],{weekday:"long",hour:"2-digit",minute:"2-digit"})+"."};
+if(/thank|thanks|\btq\b/.test(l))return{reply:pick(["Anytime"+n+".","Always. That’s what I’m here for."])};
+if(/what can you|help|who are you/.test(l))return{reply:"I’m Luna. I can set your room for your mood, run your focus timer, take you around the site, tell you about Nikhil, or just keep you company while you work."};
+return{reply:pick(["Hmm, tell me a bit more"+n+". I’m listening.","I want to get this right. Is it more about focus, mood, or Nikhil’s work?","Got it. Want me to set the room for focus or calm while we think it through?"])}}
+async function send(t){t=t.trim().slice(0,500);if(!t||busy)return;busy=true;add("user",t);
+const nm=t.match(/(?:my name is|call me)\s+([a-z]+)/i);if(nm){mem.name=nm[1][0].toUpperCase()+nm[1].slice(1).toLowerCase()}
+mem.h.push({role:"user",content:t});mem.h=mem.h.slice(-12);LI.value="";const typ=add("a","…");let r=null;
+try{const x=await fetch("/api/assistant",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:mem.h,ctx:"Local time "+new Date().toLocaleTimeString()+"; user name "+(mem.name||"unknown")+"; room rain "+(S.rain*100|0)+"% cafe "+(S.cafe*100|0)+"% lamp "+(S.lamp*100|0)+"%; timer "+(S.run?"running":"idle")})});if(x.ok){const j=await x.json();if(j.reply)r=j}}catch(e){}
+if(!r){await new Promise(z=>setTimeout(z,500+Math.random()*600));r=local(t)}
+typ.textContent=r.reply;mem.h.push({role:"assistant",content:r.reply});mem.h=mem.h.slice(-12);save();say(r.reply);act(r);busy=false;LM.scrollTop=1e9}
+function toggle(){const p=$("lp");p.classList.toggle("open");if(p.classList.contains("open")&&!opened){opened=true;
+mem.h.forEach(x=>add(x.role,x.content));if(!mem.h.length)add("a",mem.name?"Welcome back, "+mem.name+". Good to hear from you. What are we doing today?":"Hey, I’m Luna. I live in this room and I’m here for your focus, your mood, or just a chat. What should I call you?");LI.focus()}}
+$("lb").onclick=toggle;$("ls").onclick=()=>send(LI.value);LI.onkeydown=e=>{if(e.key=="Enter")send(LI.value)};
+["Help me focus","I feel tired","Tell me a joke","Who built this?"].forEach(c=>{const b=document.createElement("button");b.className="g";b.textContent=c;b.onclick=()=>send(c);$("lc").appendChild(b)});
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)$("lmic").style.display="none";else $("lmic").onclick=()=>{const r=new SR();r.lang="en-IN";r.onresult=e=>send(e.results[0][0].transcript);r.start()};
+$("lsp").onclick=()=>{speak=!speak;$("lsp").textContent=speak?"🔊":"🔇";if(!speak&&window.speechSynthesis)speechSynthesis.cancel()};
+addEventListener("keydown",e=>{if(/INPUT|TEXTAREA/.test(e.target.tagName)||e.ctrlKey||e.metaKey)return;if(e.key.toLowerCase()=="l")toggle()});
 })();
 </script>
 </body></html>
