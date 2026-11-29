@@ -1,0 +1,12 @@
+services:
+  backend:
+    build: { context: ., dockerfile: docker/Dockerfile.backend }
+    env_file: .env
+    volumes: [workspace_db:/data]
+    healthcheck: { test: ["CMD","python","-c","import urllib.request;urllib.request.urlopen('http://localhost:8000/api/health')"], interval: 15s, timeout: 5s, retries: 5 }
+  frontend:
+    build: { context: ., dockerfile: docker/Dockerfile.frontend }
+    ports: ["8080:80"]
+    depends_on: { backend: { condition: service_healthy } }
+volumes:
+  workspace_db:

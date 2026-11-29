@@ -1,0 +1,33 @@
+# NEUROLOFT — Neural Ambient Workspace
+Built by Nikhil Chary Sriramoju.
+
+Offline-first AI workspace: procedural rain/café/binaural audio, live 5-4-4-5 neural net with backprop, 4-agent swarm, local TF-IDF RAG with citations, Pomodoro, AI Director chat.
+
+## Layout
+- `frontend/` static site (works with zero backend, $0)
+- `functions/api/` Cloudflare Pages Functions backend (`/api/chat`, `/api/models`): Groq then Gemini failover, auto model discovery, clamped JSON
+- `backend/` + `docker/` + `docker-compose.yml` FastAPI core for self-hosting (`/api/chat`, `/api/weights`, `/ws`)
+
+## Run locally (Docker)
+cp .env.example .env   # add free GROQ_API_KEY / GEMINI_API_KEY (optional)
+docker compose up --build   # http://localhost:8080
+
+## Deploy: GitHub then Cloudflare Pages
+1. New GitHub repo `neuroloft`, upload ALL files (keep folder structure; hidden files like .gitignore optional).
+2. Cloudflare dashboard > Workers & Pages > Create > Pages > Connect to Git > pick repo.
+3. Framework: None. Build command: (empty). Build output directory: `frontend`.
+4. Settings > Variables and Secrets > add `GROQ_API_KEY` and `GEMINI_API_KEY` as secrets (optional). Redeploy.
+5. Test: open site, Agents section, type "stormy night, deep focus".
+
+## Keys
+Space mute/unmute, 1-4 schemes, S/N/A/R jump to Studio/Neural/Agents/RAG, Z zen mode.
+The 3D disc layer (three.js r128 from cdnjs) follows your scroll and cursor, and is skipped with reduced motion or no WebGL.
+
+## Termux (phone) to GitHub
+pkg update -y && pkg install -y git unzip gh
+termux-setup-storage
+cd ~ && unzip ~/storage/downloads/neuroloft-master.zip && cd neuroloft-master
+git config --global user.name "Nikhil Chary Sriramoju"
+git init -b main && git add . && git commit -m "NEUROLOFT master"
+gh auth login
+gh repo create neuroloft --public --source=. --push
