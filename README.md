@@ -35,3 +35,6 @@ gh repo create neuroloft --public --source=. --push
 ## Keys (Cloudflare Worker: Settings > Variables and Secrets, NOT build variables)
 GROQ_API_KEY, GEMINI_API_KEY, ANTHROPIC_API_KEY. Router order: Groq, Gemini, Claude; models are auto-discovered. Endpoints: /api/chat, /api/assistant (Luna), /api/models, /api/health. 20 requests/min per visitor.
 Luna also works offline with a built-in human-style brain, and remembers your name in localStorage.
+
+## Free AI with no keys
+wrangler.toml binds Cloudflare Workers AI (`AI`). It is the last fallback after Groq, Gemini and Claude. If your deploy complains about the AI binding, delete the [ai] lines.
