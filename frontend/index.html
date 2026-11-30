@@ -100,12 +100,29 @@ footer{display:block;padding:3rem var(--p) 1.5rem;border-top:1px solid #7a5cff55
 .copy{max-width:1400px;margin:2rem auto 0;opacity:.6}.card{min-height:9rem}
 @media(max-width:900px){.herogrid{grid-template-columns:1fr}.fg{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.mq{animation:none}}
-</style><meta name="theme-color" content="#0d0d0d"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="manifest" href="manifest.webmanifest"><meta name="description" content="NEUROLOFT: an AI ambient workspace with a live neural network, in-browser CNN, agent swarm, local RAG and Luna, a personal assistant. Built by Nikhil Chary Sriramoju."><meta property="og:title" content="NEUROLOFT"><meta property="og:description" content="Neural ambient workspace with 3D discs, CNN, agents, RAG and an AI assistant."><meta property="og:type" content="website"><script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script></head><body><a class="sk m" href="#studio">Skip to content</a>
+html{background:radial-gradient(60rem 40rem at 0 0,#7a5cff55,transparent 70%),radial-gradient(50rem 40rem at 100% 15%,#22d3ee44,transparent 70%),radial-gradient(50rem 40rem at 0 55%,#ff6ec733,transparent 70%),radial-gradient(50rem 40rem at 100% 90%,#ffb86b30,transparent 70%),#0d0d0d;background-repeat:no-repeat}
+body{background:none}
+#gl{z-index:-1;opacity:1}
+.js .rev:not(.in){opacity:0;transform:translateY(36px)}.rev{transition:.9s var(--e)}
+.card{background:rgba(13,13,13,.62);backdrop-filter:blur(8px)}.light .card{background:var(--ink)}
+#top{background:linear-gradient(160deg,#2d1a6fcc,#0d0d0d22 55%,#0a3340aa)}
+#features{background:linear-gradient(160deg,#2a1668cc,#0d0d0d22 75%)}
+#how{background:linear-gradient(160deg,#06323acc,#0d0d0d22 75%)}
+#neural{background:linear-gradient(160deg,#1b2a7acc,#0d0d0d22 75%)}
+#rag{background:linear-gradient(160deg,#064b4fcc,#0d0d0d22 75%)}
+#builds{background:linear-gradient(160deg,#5a1450cc,#0d0d0d22 75%)}
+#creator{background:linear-gradient(160deg,#5a3a0acc,#0d0d0d22 75%)}
+#faq{background:linear-gradient(160deg,#162a4acc,#0d0d0d22 75%)}
+#studio.light{background:linear-gradient(160deg,#f6f3ff,#d9f6ff)}#stack.light{background:linear-gradient(160deg,#fff1da,#f1f1ee)}
+section:not(.light):not(.green) h2{background:linear-gradient(95deg,#fff,var(--cyan) 45%,var(--mag));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding-bottom:.08em}
+.card .m.b{color:var(--cyan)}
+button:not(.g){background:linear-gradient(90deg,var(--neon),var(--cyan))}button:not(.g):hover{background:var(--chalk)}
+</style><meta name="theme-color" content="#0d0d0d"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="manifest" href="manifest.webmanifest"><meta name="description" content="NEUROLOFT: an AI ambient workspace with a live neural network, in-browser CNN, agent swarm, local RAG and Luna, a personal assistant. Built by Nikhil Chary Sriramoju."><meta property="og:title" content="NEUROLOFT"><meta property="og:description" content="Neural ambient workspace with 3D discs, CNN, agents, RAG and an AI assistant."><meta property="og:type" content="website"><meta name="keywords" content="AI workspace, lofi, neural network, CNN, RAG, multi-agent, Three.js, Cloudflare Workers, FastAPI, Nikhil Chary Sriramoju"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"NEUROLOFT","description":"AI ambient workspace with a live neural network, CNN, agents, RAG and the Luna assistant.","author":{"@type":"Person","name":"Nikhil Chary Sriramoju","sameAs":["https://github.com/Nikhil-creat","https://in.linkedin.com/in/nikhil-chary-sriramoju-95041b38a"]}}</script><script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script></head><body><a class="sk m" href="#studio">Skip to content</a>
 <div id="bar"></div><canvas id="gl" aria-hidden="true"></canvas>
 <header><a class="m b" href="#top">Neuroloft / Neural Workspace</a>
 <button class="g m" id="mn" aria-expanded="false" aria-label="Menu">Menu</button><nav class="m" id="nv"><a href="#features">Features</a><a href="#studio">Studio</a><a href="#neural">Neural</a><a href="#agents">Agents</a><a href="#box">Box</a><a href="#builds">Builds</a><a href="#creator">Creator</a></nav></header>
 
-<section id="top"><div class="strip m"><span class="b">Neuroloft / v2.0</span><span class="b">AI ambient workspace</span><span>Offline-first · $0</span></div><div class="herogrid"><div><h1>Neuro<br>loft</h1><p class="lede">A lofi workspace that learns your vibe. Procedural rain and café audio, a live neural network, an in-browser CNN, four agents, private notes memory and Luna, your personal assistant.</p><div class="row"><a href="#studio"><button>Enter the room ↗</button></a><button class="g" id="hl">Talk to Luna</button><a href="#box"><button class="g">See the box set</button></a></div></div><div class="card hud"><span class="m b">Live room telemetry</span><div class="hr"><span class="m">Rain</span><i><b id="hRain"></b></i></div><div class="hr"><span class="m">Café</span><i><b id="hCafe"></b></i></div><div class="hr"><span class="m">Lamp</span><i><b id="hLamp"></b></i></div><div class="hr"><span class="m">Window</span><i><b id="hWin"></b></i></div><div class="hr"><span class="m">Binaural</span><span class="m" id="hBin"></span></div><div class="hr"><span class="m">CNN</span><span class="m" id="hCnn"></span></div><div class="hr"><span class="m">Timer</span><span class="m" id="hTim"></span></div></div></div><div class="grid stats"><div class="card"><div class="big">5</div><span class="m">Compact discs in 3D</span></div><div class="card"><div class="big">4</div><span class="m">Autonomous agents</span></div><div class="card"><div class="big">4</div><span class="m">AI providers with failover</span></div><div class="card"><div class="big">$0</div><span class="m">Offline running cost</span></div></div><div class="marq" aria-hidden="true"><div class="mq"><span class="m b">Three.js</span><span class="m b">Web Audio API</span><span class="m b">Canvas 2D</span><span class="m b">Cloudflare Workers</span><span class="m b">Workers AI</span><span class="m b">FastAPI</span><span class="m b">Docker</span><span class="m b">Groq</span><span class="m b">Gemini</span><span class="m b">Claude</span><span class="m b">Backprop in JS</span><span class="m b">Conv1D CNN</span><span class="m b">TF-IDF RAG</span><span class="m b">Service Worker</span><span class="m b">PWA</span><span class="m b">Three.js</span><span class="m b">Web Audio API</span><span class="m b">Canvas 2D</span><span class="m b">Cloudflare Workers</span><span class="m b">Workers AI</span><span class="m b">FastAPI</span><span class="m b">Docker</span><span class="m b">Groq</span><span class="m b">Gemini</span><span class="m b">Claude</span><span class="m b">Backprop in JS</span><span class="m b">Conv1D CNN</span><span class="m b">TF-IDF RAG</span><span class="m b">Service Worker</span><span class="m b">PWA</span></div></div></section>
+<section id="top"><div class="strip m"><span class="b">Neuroloft / v2.0</span><span class="b">AI ambient workspace</span><span>Offline-first · $0</span></div><div class="herogrid"><div><h1>Neuro<br>loft</h1><p class="lede">A lofi workspace that learns your vibe. Procedural rain and café audio, a live neural network, an in-browser CNN, four agents, private notes memory and Luna, your personal assistant.</p><div class="row"><a href="#studio"><button>Enter the room ↗</button></a><button class="g" id="hl">Talk to Luna</button><a href="#box"><button class="g">See the box set</button></a></div></div><div class="card hud"><span class="m b">Live room telemetry</span><div class="hr"><span class="m">Rain</span><i><b id="hRain"></b></i></div><div class="hr"><span class="m">Café</span><i><b id="hCafe"></b></i></div><div class="hr"><span class="m">Lamp</span><i><b id="hLamp"></b></i></div><div class="hr"><span class="m">Window</span><i><b id="hWin"></b></i></div><div class="hr"><span class="m">Binaural</span><span class="m" id="hBin"></span></div><div class="hr"><span class="m">CNN</span><span class="m" id="hCnn"></span></div><div class="hr"><span class="m">AI</span><span class="m" id="hAi">checking…</span></div><div class="hr"><span class="m">Timer</span><span class="m" id="hTim"></span></div></div></div><div class="grid stats"><div class="card"><div class="big">5</div><span class="m">Compact discs in 3D</span></div><div class="card"><div class="big">4</div><span class="m">Autonomous agents</span></div><div class="card"><div class="big">4</div><span class="m">AI providers with failover</span></div><div class="card"><div class="big">$0</div><span class="m">Offline running cost</span></div></div><div class="marq" aria-hidden="true"><div class="mq"><span class="m b">Three.js</span><span class="m b">Web Audio API</span><span class="m b">Canvas 2D</span><span class="m b">Cloudflare Workers</span><span class="m b">Workers AI</span><span class="m b">FastAPI</span><span class="m b">Docker</span><span class="m b">Groq</span><span class="m b">Gemini</span><span class="m b">Claude</span><span class="m b">Backprop in JS</span><span class="m b">Conv1D CNN</span><span class="m b">TF-IDF RAG</span><span class="m b">Service Worker</span><span class="m b">PWA</span><span class="m b">Three.js</span><span class="m b">Web Audio API</span><span class="m b">Canvas 2D</span><span class="m b">Cloudflare Workers</span><span class="m b">Workers AI</span><span class="m b">FastAPI</span><span class="m b">Docker</span><span class="m b">Groq</span><span class="m b">Gemini</span><span class="m b">Claude</span><span class="m b">Backprop in JS</span><span class="m b">Conv1D CNN</span><span class="m b">TF-IDF RAG</span><span class="m b">Service Worker</span><span class="m b">PWA</span></div></div></section>
 
 <section id="features"><div class="strip m"><span class="b">What is inside</span><span>8 systems</span></div><h2>Built to<br>feel alive.</h2><p class="lede">Every layer is real: audio is synthesised, the network trains in your browser, and the AI router keeps Luna talking even when a provider fails.</p><div class="grid"><div class="card"><span class="m b">Neural auto-pilot</span><p>A live 5-4-4-5 network learns your vibe with backprop and drives rain, café, lamp, window and binaural beats.</p></div><div class="card"><span class="m b">CNN perception</span><p>A Conv1D classifier reads the audio spectrum and names your acoustic profile in real time.</p></div><div class="card"><span class="m b">Agent swarm</span><p>Director, Acoustic, Lighting and Coach agents explain every change they make.</p></div><div class="card"><span class="m b">RAG memory</span><p>Paste notes and get cited answers. Retrieval sets the cognitive load of the room.</p></div><div class="card"><span class="m b">Luna assistant</span><p>Human-style chat in English, Telugu or Hindi, with voice in and out, that can control the room.</p></div><div class="card"><span class="m b">3D box set</span><p>A scroll-driven jewel case and five discs rendered live with three.js.</p></div><div class="card"><span class="m b">Triple-AI router</span><p>Groq, Gemini and Claude with automatic model discovery, plus Cloudflare Workers AI as a free backup.</p></div><div class="card"><span class="m b">Offline-first PWA</span><p>Installs on your phone and keeps working with no keys and no network.</p></div></div></section>
 <section id="how"><div class="strip m"><span class="b">How it works</span><span>5 steps</span></div><h2>Sense. Decide.<br>Adapt.</h2><div class="grid"><div class="card"><div class="big">01</div><span class="m b">Sense</span><p>Time of day, audio spectrum, light and your timer.</p></div><div class="card"><div class="big">02</div><span class="m b">Perceive</span><p>The CNN labels the sound as flow, café, storm or muddy.</p></div><div class="card"><div class="big">03</div><span class="m b">Decide</span><p>The neural net maps context to room settings.</p></div><div class="card"><div class="big">04</div><span class="m b">Act</span><p>Agents apply changes and log why.</p></div><div class="card"><div class="big">05</div><span class="m b">Talk</span><p>Luna explains, adapts and keeps you company.</p></div></div></section>
@@ -184,7 +201,7 @@ let bump=0;
 // scroll progress + reveal
 addEventListener("scroll",()=>$("bar").style.transform="scaleX("+scrollY/Math.max(1,document.body.scrollHeight-innerHeight)+")",{passive:true});
 const io=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&x.target.classList.add("in")),{threshold:.15});
-document.querySelectorAll(".card,.discs,h2").forEach(n=>{n.classList.add("rev");io.observe(n)});
+document.documentElement.classList.add("js");document.querySelectorAll(".card,.discs,h2").forEach(n=>{n.classList.add("rev");io.observe(n)});setTimeout(()=>document.querySelectorAll(".rev").forEach(n=>n.classList.add("in")),2500);
 setInterval(()=>$("clock").textContent=new Date().toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"}),1000);
 // ---------- neural net (5-4-4-5)
 const SZ=[5,4,4,5];let W,B,A=[];
@@ -305,9 +322,9 @@ const gl=new THREE.PointLight(0x00ff1f,1.1,0);gl.position.set(0,0,260);sc.add(gl
 const cv=document.createElement("canvas");cv.width=cv.height=256;const g=cv.getContext("2d");
 if(g.createConicGradient){const c=g.createConicGradient(0,128,128);["#ff6ec7","#7affc9","#7aa7ff","#fff27a","#ff6ec7"].forEach((x,i)=>c.addColorStop(i/4,x));g.fillStyle=c}else g.fillStyle="#9ab";
 g.fillRect(0,0,256,256);const tex=new THREE.CanvasTexture(cv);
-const D=[];
+const TC=[0x22d3ee,0x7a5cff,0xff6ec7,0xffb86b,0x00ff1f];const D=[];
 for(let i=0;i<5;i++){const grp=new THREE.Group();
-const body=new THREE.Mesh(new THREE.LatheGeometry([[.125,-.012],[1,-.012],[1,.012],[.125,.012]].map(p=>new THREE.Vector2(p[0],p[1])),64),new THREE.MeshStandardMaterial({color:0x8f98a3,metalness:.65,roughness:.3,side:THREE.DoubleSide}));
+const body=new THREE.Mesh(new THREE.LatheGeometry([[.125,-.012],[1,-.012],[1,.012],[.125,.012]].map(p=>new THREE.Vector2(p[0],p[1])),64),new THREE.MeshStandardMaterial({color:0x9aa3ad,emissive:TC[i],emissiveIntensity:.5,metalness:.65,roughness:.3,side:THREE.DoubleSide}));
 body.rotation.x=Math.PI/2;grp.add(body);
 const f=new THREE.Mesh(new THREE.RingGeometry(.3,.97,64),new THREE.MeshStandardMaterial({map:tex,transparent:true,opacity:.55,metalness:.5,roughness:.3}));f.position.z=.016;grp.add(f);
 const l=new THREE.Mesh(new THREE.RingGeometry(.13,.3,48),new THREE.MeshStandardMaterial({color:0xf1f1ee,roughness:.6}));l.position.z=-.016;l.rotation.y=Math.PI;grp.add(l);
@@ -316,16 +333,16 @@ sc.add(grp);D.push({g:grp,p:[0,0,40,0,0]})}
 const pg=new THREE.BufferGeometry(),pa=new Float32Array(900);
 for(let i=0;i<300;i++){pa[i*3]=(Math.random()-.5)*2400;pa[i*3+1]=(Math.random()-.5)*1600;pa[i*3+2]=-100}
 pg.setAttribute("position",new THREE.BufferAttribute(pa,3));
-const pts=new THREE.Points(pg,new THREE.PointsMaterial({color:0x00ff1f,size:2,transparent:true,opacity:.35}));sc.add(pts);
+const pts=new THREE.Points(pg,new THREE.PointsMaterial({color:0x00ff1f,size:3,transparent:true,opacity:.6}));sc.add(pts);
 let W,H;function rs(){W=innerWidth;H=innerHeight;R.setSize(W,H,false);cam.left=-W/2;cam.right=W/2;cam.top=H/2;cam.bottom=-H/2;cam.updateProjectionMatrix()}
 rs();addEventListener("resize",rs);
 let mx=0,my=0;addEventListener("pointermove",e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
 const ids=["top","studio","neural","agents","rag","stack","creator"].map(x=>$(x)),sm=t=>t*t*t*(t*(t*6-15)+10);
 function pos(){const y=scrollY+H*.35;let k=0;for(let i=0;i<ids.length;i++)if(ids[i].offsetTop<=y)k=i;
 if(k>=ids.length-1)return[ids.length-2,1];const a=ids[k].offsetTop,b=ids[k+1].offsetTop;return[k,sm(clamp(((y-a)/(b-a)-.6)/.4,0,1))]}
-function lay(k,i){const m=W<760,u=Math.min(W,H),e=m?18:34,s=m?14:26;
+function lay(k,i){const m=W<760,u=Math.min(W,H),e=m?22:40,s=m?20:34;
 return[
-[W*(-.34+i*.17),-H*.33+i*H*.02,u*(m?.07:.06)*(1+i*.3),-.5,-.2],
+[W*(-.34+i*.17),-H*.33+i*H*.02,u*(m?.09:.08)*(1+i*.3),-.5,-.2],
 [W*.5-e,H*(.28-i*.13),s,-.3,.2],
 [W*(-.4+i*.2),H*.4,s,-.9,.1],
 [-W*.5+e,H*(.28-i*.13),s,-.3,-.2],
@@ -333,11 +350,11 @@ return[
 [W*.5-e,H*(-.3+i*.13),s,-.3,.2],
 [W*(-.3+i*.15),-H*.36,u*(m?.06:.05)*(1+i*.2),-.5,.15]][k]}
 document.body.classList.add("gl");
-function fr(t){requestAnimationFrame(fr);const[k,f]=pos();
+let kick=0,ly=scrollY;addEventListener('pointerdown',()=>{kick=1},{passive:true});function fr(t){requestAnimationFrame(fr);kick=Math.max(kick*.94,Math.min(1,Math.abs(scrollY-ly)/30));ly=scrollY;const[k,f]=pos();
 D.forEach((d,i)=>{const A=lay(k,i),B=lay(k+1,i),tg=A.map((v,j)=>v+(B[j]-v)*f);
 d.p=d.p.map((v,j)=>v+(tg[j]-v)*.09);const[x,y,s,rx,rz]=d.p;
-d.g.position.set(x+mx*5.4*(i+1),y-my*10,0);d.g.scale.setScalar(Math.max(s,1));
-d.g.rotation.set(rx+my*.4,t*.0006*(1+i*.15)+i+mx*.6,rz)});
+d.g.position.set(x+mx*5.4*(i+1),y-my*10,0);d.g.scale.setScalar(Math.max(s,1)*(1+kick*.2));
+d.sp=(d.sp||0)+kick*.12;d.g.rotation.set(rx+my*.4,t*.0006*(1+i*.15)+i+mx*.6+d.sp,rz)});
 pts.rotation.z=t*.00003;pts.position.y=scrollY*.05%H;R.render(sc,cam)}
 requestAnimationFrame(fr);
 })();
@@ -393,7 +410,7 @@ function rs(){const w=cv.clientWidth||300,h=cv.clientHeight||300;R.setSize(w,h,f
 rs();addEventListener("resize",rs);
 const sec=$("box"),reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
 function draw(t){requestAnimationFrame(draw);const r=sec.getBoundingClientRect(),vis=r.bottom>0&&r.top<innerHeight;
-$("gl").style.opacity=vis?0:.7;if(!vis)return;
+$("gl").style.opacity=vis?0:1;if(!vis)return;
 const p=reduce?.7:clamp(-r.top/Math.max(1,r.height-innerHeight),0,1);$("bp").textContent=Math.round(p*100)+"%";
 root.rotation.y=win(p,.03,.5)*Math.PI*2+Math.sin(t/900)*.04;root.rotation.x=-.15+Math.sin(p*9)*.05;
 root.position.y=(1-win(p,0,.12))*-3;hinge.rotation.y=-win(p,.5,.68)*2.9;
@@ -446,6 +463,7 @@ addEventListener("keydown",e=>{if(/INPUT|TEXTAREA/.test(e.target.tagName)||e.ctr
 </script>
 <script>
 $("hl").onclick=()=>$("lb").click();
+fetch("/api/models").then(r=>r.ok?r.json():Promise.reject()).then(j=>{const a=[];if(j.groq)a.push("Groq");if(j.gemini)a.push("Gemini");if(j.anthropic)a.push("Claude");if(j.ai)a.push("CF AI");$("hAi").textContent=a.length?a.join(" · "):"offline brain"}).catch(()=>{$("hAi").textContent="offline brain"});
 setInterval(()=>{const w=(id,v)=>{$(id).style.width=Math.round(v*100)+"%"};w("hRain",S.rain);w("hCafe",S.cafe);w("hLamp",S.lamp);w("hWin",S.win);
 $("hBin").textContent=S.bin.toFixed(0)+" Hz";$("hCnn").textContent=PRF[ck];$("hTim").textContent=fmt(S.left)+(S.run?" · running":" · idle")},400);
 </script>
