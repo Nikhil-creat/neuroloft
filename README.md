@@ -38,3 +38,11 @@ Luna also works offline with a built-in human-style brain, and remembers your na
 
 ## Free AI with no keys
 wrangler.toml binds Cloudflare Workers AI (`AI`). It is the last fallback after Groq, Gemini and Claude. If your deploy complains about the AI binding, delete the [ai] lines.
+
+## Database features (Cloudflare D1: neuroloft-db)
+Tables: messages, schemes, hits. Endpoints: POST /api/contact, POST/GET /api/scheme, POST /api/hit, GET /api/stats, GET /api/admin/messages.
+Read messages: add a Worker secret ADMIN_TOKEN, then open /api/admin/messages with header "Authorization: Bearer <token>", or use Cloudflare dashboard > D1 > neuroloft-db > Console: SELECT * FROM messages ORDER BY id DESC;
+Analytics stores only per-day page counts. No cookies, no IP addresses.
+
+## Custom domain
+Worker > Settings > Domains and Routes > Add > Custom domain (the domain must be on Cloudflare DNS).

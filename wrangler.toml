@@ -8,3 +8,8 @@ binding = "ASSETS"
 
 [ai]
 binding = "AI"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "neuroloft-db"
+database_id = "010e94cd-cb25-4515-b419-fa36126cf5cf"
