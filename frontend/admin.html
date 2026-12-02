@@ -1,0 +1,14 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Neuroloft admin</title>
+<style>body{background:#0d0d0d;color:#f1f1ee;font:16px/1.5 system-ui,sans-serif;margin:0 auto;padding:1rem;max-width:900px}input,button{font:inherit;padding:.7rem;border:1px solid #f1f1ee66;background:#111;color:#f1f1ee}button{background:#00ff1f;color:#0d0d0d;border:0}.m{border:1px solid #f1f1ee33;padding:.8rem;margin:.6rem 0}small{opacity:.65}.bar{height:8px;background:#22d3ee;margin:2px 0}h1,h2{font-weight:400}</style></head><body>
+<h1>Neuroloft admin</h1><p id="st">Checking system…</p>
+<div><input id="t" type="password" placeholder="Admin token" autocomplete="off"> <button id="go">Load</button></div><p id="s"></p>
+<h2>Visits, last 14 days</h2><div id="v"></div><h2>Messages</h2><div id="m"></div>
+<script>
+const $=id=>document.getElementById(id);
+fetch("/api/status").then(r=>r.json()).then(j=>{const y=v=>v?"on":"OFF";$("st").textContent="Database "+y(j.db)+" · Workers AI "+y(j.ai)+" · Groq key "+y(j.groq)+" · Gemini key "+y(j.gemini)+" · Claude key "+y(j.anthropic)+" · Admin token "+y(j.admin)}).catch(()=>{$("st").textContent="Status unavailable"});
+async function api(p){const r=await fetch(p,{headers:{Authorization:"Bearer "+$("t").value.trim()}});if(!r.ok)throw r.status;return r.json()}
+$("go").onclick=async()=>{$("s").textContent="Loading…";try{const[st,ms]=await Promise.all([api("/api/admin/stats"),api("/api/admin/messages")]);
+$("s").textContent="Total visits "+st.total+" · Messages "+st.messages;const mx=Math.max(1,...st.days.map(d=>d.count));
+$("v").innerHTML=st.days.map(d=>"<div><small>"+d.day+" · "+d.count+"</small><div class='bar' style='width:"+d.count/mx*100+"%'></div></div>").join("");
+$("m").textContent="";ms.forEach(x=>{const d=document.createElement("div");d.className="m";const h=document.createElement("b");h.textContent=x.name+" · "+x.email;const s=document.createElement("small");s.textContent=" "+x.created_at;const p=document.createElement("p");p.textContent=x.message;d.append(h,s,p);$("m").appendChild(d)});if(!ms.length)$("m").textContent="No messages yet."}catch(e){$("s").textContent="Could not load. Wrong token, or the ADMIN_TOKEN secret is not set."}};
+</script></body></html>

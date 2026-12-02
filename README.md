@@ -46,3 +46,7 @@ Analytics stores only per-day page counts. No cookies, no IP addresses.
 
 ## Custom domain
 Worker > Settings > Domains and Routes > Add > Custom domain (the domain must be on Cloudflare DNS).
+
+## Admin and diagnostics
+Open /admin.html on your site. The top line shows which pieces are on (database, Workers AI, each AI key, admin token). Enter your ADMIN_TOKEN to see 14-day visits and all contact messages. /sitemap.xml is generated automatically for Google Search Console.
+Focus blocks, streak and sticky note are saved in the browser. Press ? for shortcuts.

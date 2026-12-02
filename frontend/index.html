@@ -118,6 +118,7 @@ section:not(.light):not(.green) h2{background:linear-gradient(95deg,#fff,var(--c
 .card .m.b{color:var(--cyan)}
 button:not(.g){background:linear-gradient(90deg,var(--neon),var(--cyan))}button:not(.g):hover{background:var(--chalk)}
 .fi{width:100%;background:#0a0a0acc;color:var(--chalk);border:1px solid #f1f1ee66;padding:.8rem;font:inherit}.fi:focus{border-color:var(--cyan)}#cst{opacity:.85;min-height:1.4em}
+#kb{display:none;position:fixed;inset:0;z-index:60;background:#000a;align-items:center;justify-content:center}#kb.open{display:flex}#kb>div{background:#0d0d0d;border:1px solid #f1f1ee66;padding:1.2rem;max-width:90vw}#kb p{margin:.8rem 0}
 </style><meta name="theme-color" content="#0d0d0d"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="manifest" href="manifest.webmanifest"><meta name="description" content="NEUROLOFT: an AI ambient workspace with a live neural network, in-browser CNN, agent swarm, local RAG and Luna, a personal assistant. Built by Nikhil Chary Sriramoju."><meta property="og:title" content="NEUROLOFT"><meta property="og:description" content="Neural ambient workspace with 3D discs, CNN, agents, RAG and an AI assistant."><meta property="og:type" content="website"><meta name="keywords" content="AI workspace, lofi, neural network, CNN, RAG, multi-agent, Three.js, Cloudflare Workers, FastAPI, Nikhil Chary Sriramoju"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"NEUROLOFT","description":"AI ambient workspace with a live neural network, CNN, agents, RAG and the Luna assistant.","author":{"@type":"Person","name":"Nikhil Chary Sriramoju","sameAs":["https://github.com/Nikhil-creat","https://in.linkedin.com/in/nikhil-chary-sriramoju-95041b38a"]}}</script><script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script></head><body><a class="sk m" href="#studio">Skip to content</a>
 <div id="bar"></div><canvas id="gl" aria-hidden="true"></canvas>
 <header><a class="m b" href="#top">Neuroloft / Neural Workspace</a>
@@ -133,7 +134,7 @@ button:not(.g){background:linear-gradient(90deg,var(--neon),var(--cyan))}button:
 <canvas id="room" width="960" height="600" aria-label="Animated desk scene with rain window and lamp"></canvas>
 <div class="row"><button id="audio">▶ Start soundscape</button><button class="g on" id="auto">Neural auto-pilot: on</button>
 <button class="g" data-p="Rainy Tokyo Café">Rainy Tokyo Café</button><button class="g" data-p="3 AM Kernel Debugging">3 AM Kernel</button><button class="g" data-p="Kyoto Dawn">Kyoto Dawn</button><button class="g" data-p="Cyberpunk Monolith">Cyberpunk</button><button class="g" id="shr">Share link</button></div>
-<p class="m" style="opacity:.6;margin-top:.8rem">Keys: Space mute · 1–4 schemes · S/N/A/R jump · Z zen</p><div class="grid" style="margin-top:1rem">
+<p class="m" style="opacity:.6;margin-top:.8rem">Keys: Space mute · 1–4 schemes · S/N/A/R jump · L Luna · Z zen · ? help</p><div class="grid" style="margin-top:1rem">
 <div class="card sl"><span class="m b">Mixer</span>
 <label>Rain <span id="vr"></span></label><input type="range" id="rain" min="0" max="100">
 <label>Café chatter <span id="vc"></span></label><input type="range" id="cafe" min="0" max="100">
@@ -141,7 +142,7 @@ button:not(.g){background:linear-gradient(90deg,var(--neon),var(--cyan))}button:
 <label>Window light <span id="vw"></span></label><input type="range" id="win" min="0" max="100">
 <label>Binaural Hz <span id="vb"></span></label><input type="range" id="bin" min="1" max="100"></div>
 <div class="card"><span class="m b">Pomodoro focus</span><div class="big" id="pomo">25:00</div>
-<div class="row"><button id="pgo">Start</button><button class="g" id="prs" style="color:#f1f1ee">Reset</button></div></div>
+<div class="row"><button id="pgo">Start</button><button class="g" id="prs" style="color:#f1f1ee">Reset</button></div><span class="m" id="fst"></span></div>
 <div class="card"><span class="m b">Sticky note</span><textarea id="note" style="min-height:8rem" placeholder="Next micro-task…"></textarea><span class="m" id="cnn">CNN: waiting</span></div>
 </div></section>
 
@@ -193,6 +194,7 @@ Creative writing: draft chapter two, focus on the rainy station scene and slow p
 <section id="contact"><div class="strip m"><span class="b">Contact</span><span>Stored securely</span></div><h2>Say hello.</h2><p class="lede">Internship, project or just a hello. Your message is saved in a private database and Nikhil reads it.</p>
 <div id="cf" style="display:grid;gap:.8rem;max-width:36rem;margin-left:0"><input class="fi" id="cn" placeholder="Your name" maxlength="80" aria-label="Your name"><input class="fi" id="ce" type="email" placeholder="Your email" maxlength="120" aria-label="Your email"><textarea class="fi" id="cm" placeholder="Your message" maxlength="1000" aria-label="Your message" style="min-height:8rem"></textarea><input id="cw" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-999px"><div class="row" style="margin:0"><button id="csb">Send message</button><span class="m" id="cst"></span></div></div></section>
 <section id="faq"><div class="strip m"><span class="b">FAQ</span><span>Quick answers</span></div><h2>Good<br>questions.</h2><details><summary>Do I need API keys?</summary><p>No. Everything works offline. With keys, or Cloudflare Workers AI, Luna and the Director use real AI models.</p></details><details><summary>Is my data private?</summary><p>Notes, weights and your name stay in your browser. Chat messages go to the AI provider only when AI is configured.</p></details><details><summary>Does it work on a phone?</summary><p>Yes. The layout is responsive, the menu collapses, and you can install it from your browser menu.</p></details><details><summary>Why does the sound start after a click?</summary><p>Browsers block audio until you interact with the page. Press Start soundscape or the Space key.</p></details><details><summary>Who built it?</summary><p>Nikhil Chary Sriramoju, a final year B.Tech CSE student from Telangana, open to internships.</p></details></section>
+<div id="kb" role="dialog" aria-label="Keyboard shortcuts"><div><b class="m">Shortcuts</b><p>Space mute or unmute<br>1 to 4 load room schemes<br>S N A R jump to Studio, Neural, Agents, RAG<br>L open Luna<br>Z zen mode<br>? this help</p><button id="kx">Close</button></div></div>
 <div id="lu"><div id="lp" role="dialog" aria-label="Luna assistant"><div class="strip m" style="margin:0;padding:.7rem .8rem;border-bottom:1px solid #f1f1ee33"><span class="b">Luna / personal assistant</span><span><button class="g" id="lsp" style="padding:.1rem .4rem" aria-label="Speak replies">🔇</button> <button class="g" id="lmic" style="padding:.1rem .4rem" aria-label="Voice input">🎤</button></span></div><div id="lm" aria-live="polite"></div><div class="chips" id="lc"></div><div id="lf"><input id="li" placeholder="Talk to Luna…" maxlength="500" aria-label="Message Luna"><button id="ls">Send</button></div></div><button id="lb" aria-label="Open Luna chat">💬</button></div>
 <footer class="m"><div class="fg"><div><span class="b">Neuroloft</span><p style="text-transform:none;opacity:.8;margin-top:.6rem;max-width:26rem">Neural ambient workspace. Built by Nikhil Chary Sriramoju.</p></div><div><span>Explore</span><a href="#features">Features</a><a href="#studio">Studio</a><a href="#neural">Neural engine</a><a href="#box">Box set</a><a href="#faq">FAQ</a></div><div><span>Connect</span><a href="https://github.com/Nikhil-creat" target="_blank" rel="noopener">GitHub</a><a href="https://in.linkedin.com/in/nikhil-chary-sriramoju-95041b38a" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:sriramojunikhil66@gmail.com">Email</a></div></div><div class="copy">© 2026 Neuroloft · Open to internships · <span id="vis"></span> · <a href="#top" style="display:inline">Back to top</a></div></footer>
 
@@ -284,7 +286,7 @@ log("Lighting","lamp "+(1800+S.lamp*4200|0)+" K, window "+(S.win*100|0)+"%, phas
 log("Coach",S.run?"Flow protected, no interruptions.":"Press Start on the Pomodoro to begin a focus block.")}},7000);
 // ---------- pomodoro
 let pt;const fmt=s=>String(s/60|0).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
-$("pgo").onclick=()=>{S.run=!S.run;$("pgo").textContent=S.run?"Pause":"Start";clearInterval(pt);if(S.run)pt=setInterval(()=>{S.left--;$("pomo").textContent=fmt(S.left);if(S.left<=0){S.run=false;S.left=300;clearInterval(pt);$("pgo").textContent="Start";log("Coach","Block complete. 5 minute break.")}},1000)};
+$("pgo").onclick=()=>{S.run=!S.run;$("pgo").textContent=S.run?"Pause":"Start";clearInterval(pt);if(S.run)pt=setInterval(()=>{S.left--;$("pomo").textContent=fmt(S.left);if(S.left<=0){S.run=false;S.left=300;clearInterval(pt);$("pgo").textContent="Start";log("Coach","Block complete. 5 minute break.");window.nlDone&&window.nlDone()}},1000)};
 $("prs").onclick=()=>{S.run=false;clearInterval(pt);S.left=1500;$("pomo").textContent="25:00";$("pgo").textContent="Start"};
 // ---------- RAG (TF-IDF)
 let chunks=[],idf={};const tok=s=>s.toLowerCase().match(/[a-z0-9]+/g)||[];
@@ -481,6 +483,18 @@ st.textContent="Sending…";try{const j=await api("/api/contact",b);if(j.offline
 $("shr").onclick=async()=>{try{const j=await api("/api/scheme",{name:"Shared vibe",scheme:{rain:S.rain,cafe:S.cafe,lamp:S.lamp,win:S.win,bin:S.bin}});if(!j.id)throw 0;const u=location.origin+location.pathname+"?s="+j.id;try{await navigator.clipboard.writeText(u)}catch(e){}log("Director","Share link ready: "+u);$("shr").textContent="Link copied"}catch(e){log("Director","Sharing needs the deployed site with its database")}setTimeout(()=>{$("shr").textContent="Share link"},2500)};
 const sid=new URLSearchParams(location.search).get("s");
 if(sid)api("/api/scheme?id="+encodeURIComponent(sid)).then(j=>{const c=j.scheme;["rain","cafe","lamp","win"].forEach(k=>{S[k]=clamp(+c[k],0,1)});S.bin=clamp(+c.bin,1,100);S.auto=false;ab();sync();log("Director","Loaded shared scheme "+sid)}).catch(()=>{});
+})();
+</script>
+<script>
+(function(){
+const K="nlfocus",L=()=>{try{return JSON.parse(localStorage.getItem(K))||{}}catch(e){return{}}},day=d=>d.toISOString().slice(0,10);
+function render(){const f=L(),t=day(new Date());let st=0,d=new Date();if(!f[day(d)])d.setDate(d.getDate()-1);while(f[day(d)]){st++;d.setDate(d.getDate()-1)}
+const tot=Object.values(f).reduce((a,b)=>a+b,0);$("fst").textContent="Today "+(f[t]||0)+" blocks · "+tot*25+" min total · streak "+st+" day"+(st==1?"":"s")}
+window.nlDone=()=>{const f=L(),t=day(new Date());f[t]=(f[t]||0)+1;try{localStorage.setItem(K,JSON.stringify(f))}catch(e){}render()};
+render();
+try{$("note").value=localStorage.getItem("nlnote")||"";$("note").addEventListener("input",e=>{try{localStorage.setItem("nlnote",e.target.value)}catch(x){}})}catch(e){}
+$("kx").onclick=()=>$("kb").classList.remove("open");
+addEventListener("keydown",e=>{if(e.key=="Escape")$("kb").classList.remove("open");if(e.key=="?"&&!/INPUT|TEXTAREA/.test(e.target.tagName))$("kb").classList.toggle("open")});
 })();
 </script>
 </body></html>

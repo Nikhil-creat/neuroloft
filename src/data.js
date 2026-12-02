@@ -22,3 +22,8 @@ export async function stats(env){if(!env.DB)return j({offline:true});
 const t=await env.DB.prepare("SELECT COALESCE(SUM(count),0) n FROM hits WHERE day=?").bind(day()).first(),w=await env.DB.prepare("SELECT COALESCE(SUM(count),0) n FROM hits WHERE day>=date('now','-6 day')").first();return j({today:t.n,week:w.n})}
 export async function adminMessages(request,env){const a=request.headers.get("Authorization")||"";if(!env.ADMIN_TOKEN||!env.DB||a!=="Bearer "+env.ADMIN_TOKEN)return j({error:"unauthorized"},401);
 const r=await env.DB.prepare("SELECT id,name,email,message,created_at FROM messages ORDER BY id DESC LIMIT 100").all();return j(r.results)}
+export async function status(env){let db=false;try{if(env.DB){await env.DB.prepare("SELECT 1").first();db=true}}catch{}
+return j({db,ai:!!env.AI,groq:!!env.GROQ_API_KEY,gemini:!!env.GEMINI_API_KEY,anthropic:!!env.ANTHROPIC_API_KEY,admin:!!env.ADMIN_TOKEN})}
+export async function adminStats(request,env){const a=request.headers.get("Authorization")||"";if(!env.ADMIN_TOKEN||!env.DB||a!=="Bearer "+env.ADMIN_TOKEN)return j({error:"unauthorized"},401);
+const d=await env.DB.prepare("SELECT day,SUM(count) count FROM hits WHERE day>=date('now','-13 day') GROUP BY day ORDER BY day").all(),m=await env.DB.prepare("SELECT COUNT(*) n FROM messages").first(),t=await env.DB.prepare("SELECT COALESCE(SUM(count),0) n FROM hits").first();
+return j({days:d.results,messages:m.n,total:t.n})}
